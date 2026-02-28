@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +8,17 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Outfit', sans-serif; }
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
         .glass-card {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
+
         .vibe-text {
             background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
             -webkit-background-clip: text;
@@ -21,26 +26,34 @@
         }
     </style>
 </head>
-<body class="bg-gray-900 min-h-screen text-white flex items-center justify-center p-4 relative overflow-hidden">
-    <!-- Animated background blobs -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 2s;"></div>
 
-    <main class="glass-card rounded-3xl p-8 max-w-md w-full text-center relative z-10 shadow-2xl transition-all duration-500 hover:shadow-cyan-500/20">
+<body class="bg-pink-500 min-h-screen text-white flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Animated background blobs -->
+    <div
+        class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse">
+    </div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"
+        style="animation-delay: 2s;"></div>
+
+    <main
+        class="glass-card rounded-3xl p-8 max-w-md w-full text-center relative z-10 shadow-2xl transition-all duration-500 hover:shadow-cyan-500/20">
         <div class="mb-4 text-gray-300 text-sm tracking-widest uppercase font-medium" id="date-display">
             <!-- Date will be injected here -->
         </div>
 
-        <h1 class="text-5xl font-bold mb-8 vibe-text tracking-tight">Vibe Weather</h1>
+        <h1 class="text-5xl font-bold mb-8 vibe-text tracking-tight animate-spin inline-block">Vibe Weather</h1>
 
-        <div id="forecast-container" class="my-10 min-h-[5rem] flex items-center justify-center transition-opacity duration-300 opacity-0">
+        <div id="forecast-container"
+            class="my-10 min-h-[5rem] flex items-center justify-center transition-opacity duration-300 opacity-0">
             <p id="forecast-text" class="text-2xl font-light italic text-gray-100">
                 <!-- Forecast will apper here -->
             </p>
         </div>
 
-        <button id="get-weather-btn" class="group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 text-lg font-bold text-white shadow-xl transition-all hover:scale-105 hover:shadow-cyan-500/50 focus:outline-none active:scale-95">
-            <span class="absolute inset-x-0 bottom-0 h-[2px] bg-white opacity-50 transition-all group-hover:h-full group-hover:opacity-10"></span>
+        <button id="get-weather-btn"
+            class="group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 text-lg font-bold text-white shadow-xl transition-all hover:scale-105 hover:shadow-cyan-500/50 focus:outline-none active:scale-95">
+            <span
+                class="absolute inset-x-0 bottom-0 h-[2px] bg-white opacity-50 transition-all group-hover:h-full group-hover:opacity-10"></span>
             <span class="relative">Get Weather</span>
         </button>
     </main>
@@ -73,11 +86,11 @@
         button.addEventListener('click', () => {
             // Pick a random forecast
             const randomIndex = Math.floor(Math.random() * forecasts.length);
-            
+
             // Fade out
             forecastContainer.classList.remove('opacity-100');
             forecastContainer.classList.add('opacity-0');
-            
+
             // Wait for fade out, change text, then fade in
             setTimeout(() => {
                 forecastText.textContent = forecasts[randomIndex];
@@ -87,4 +100,5 @@
         });
     </script>
 </body>
+
 </html>
